@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qa-bench.local/schemas/task.schema.json",
+  "title": "QA-bench Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "repo",
+    "base_commit",
+    "task_type",
+    "input_artifacts",
+    "allowed_actions",
+    "gold_evaluation",
+    "metadata"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^qa-bench-[0-9]{6}$"
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "base_commit": {
+      "type": "string",
+      "minLength": 7
+    },
+    "task_type": {
+      "enum": [
+        "bug_reproduction",
+        "regression_test",
+        "fix_verification",
+        "triage",
+        "exploratory_qa",
+        "e2e_validation",
+        "api_contract",
+        "non_functional",
+        "test_repair",
+        "release_review"
+      ]
+    },
+    "input_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue_title": { "type": "string" },
+        "issue_body": { "type": "string" },
+        "pr_description": { "type": "string" },
+        "patch": { "type": "string" },
+        "logs": { "type": "string" },
+        "screenshots": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "documentation": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "allowed_actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_code", "edit_tests", "edit_product_code", "run_tests", "use_browser", "use_network"],
+      "properties": {
+        "read_code": { "type": "boolean" },
+        "edit_tests": { "type": "boolean" },
+        "edit_product_code": { "type": "boolean" },
+        "run_tests": { "type": "boolean" },
+        "use_browser": { "type": "boolean" },
+        "use_network": { "type": "boolean" }
+      }
+    },
+    "gold_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "oracle_tests": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_failure_signature": { "type": "string" },
+        "required_assertions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "acceptable_outputs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "forbidden_outputs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "expected_verdict": {
+          "enum": ["reproduced", "not_reproduced", "fixed", "not_fixed", "inconclusive"]
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "framework",
+        "domain",
+        "difficulty",
+        "requires_browser",
+        "requires_database",
+        "requires_external_service",
+        "estimated_time_minutes"
+      ],
+      "properties": {
+        "language": { "type": "string" },
+        "framework": { "type": "string" },
+        "domain": { "type": "string" },
+        "difficulty": {
+          "enum": ["easy", "medium", "hard", "expert"]
+        },
+        "requires_browser": { "type": "boolean" },
+        "requires_database": { "type": "boolean" },
+        "requires_external_service": { "type": "boolean" },
+        "estimated_time_minutes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

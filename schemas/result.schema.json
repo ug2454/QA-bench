@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qa-bench.local/schemas/result.schema.json",
+  "title": "QA-bench Agent Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "summary",
+    "reproduction_steps",
+    "test_files_changed",
+    "product_files_changed",
+    "commands_run",
+    "observed_behavior",
+    "expected_behavior",
+    "verdict",
+    "evidence",
+    "risk_notes"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^qa-bench-[0-9]{6}$"
+    },
+    "summary": { "type": "string" },
+    "reproduction_steps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "test_files_changed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "product_files_changed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "commands_run": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "observed_behavior": { "type": "string" },
+    "expected_behavior": { "type": "string" },
+    "verdict": {
+      "enum": ["reproduced", "not_reproduced", "fixed", "not_fixed", "inconclusive"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risk_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
